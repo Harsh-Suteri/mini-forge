@@ -35,8 +35,8 @@ Start-Sleep -Seconds 6
 Write-Host ""
 Write-Host "  After tokenization - this is all the model ever sees:" -ForegroundColor Gray
 Write-Host ""
-& $PY -c "import sys;sys.path.insert(0,'.');from miniforge.phi import tokenize_document;d=tokenize_document('DOC-012',open('documents/DOC-012.txt',encoding='utf-8').read());print('    '+[l for l in d.safe_text.splitlines() if 'records show' in l][0].strip())"
-Start-Sleep -Seconds 7
+& $PY demo_helpers.py prose
+Start-Sleep -Seconds 5
 
 # ------------------------------------------------------------ 2. FAIL CLOSED
 Banner "2 of 6   Fail closed  (PHI with no header block)" 3
@@ -44,12 +44,8 @@ Banner "2 of 6   Fail closed  (PHI with no header block)" 3
 Write-Host "  A letter whose PHI appears only in prose, with no labelled fields." -ForegroundColor Gray
 Write-Host "  The residual scan catches it and the model is never called:" -ForegroundColor Gray
 Write-Host ""
-& $PY -c "import sys;sys.path.insert(0,'.');from miniforge.phi import tokenize_document;r='''Northstar Health Plan
-Notice date: 2026-10-20
-
-Regarding Test Patient Zulu (member TEST-MBR-0099), born 1970-01-05:
-claim TEST-CLM-2699 was denied for timely filing.''';d=tokenize_document('DOC-999',r);print('    safe_to_send =',d.is_safe_to_send);[print('    residual hit:',h) for h in d.residual_hits]"
-Start-Sleep -Seconds 8
+& $PY demo_helpers.py failclosed
+Start-Sleep -Seconds 5
 
 # ------------------------------------------------------------- 3. BATCH RUN
 Banner "3 of 6   Full batch run - 12 letters, local model, unattended" 3
@@ -57,7 +53,7 @@ Banner "3 of 6   Full batch run - 12 letters, local model, unattended" 3
 Write-Host "  python run.py --input documents/ --backend ollama --model llama3.2:3b --reset" -ForegroundColor White
 Write-Host ""
 & $PY run.py --input documents/ --backend ollama --model llama3.2:3b --reset
-Start-Sleep -Seconds 8
+Start-Sleep -Seconds 5
 
 # ------------------------------------------------------------ 4. EVALUATION
 Banner "4 of 6   Evaluation, including the PHI leak scan" 3
@@ -65,7 +61,7 @@ Banner "4 of 6   Evaluation, including the PHI leak scan" 3
 Write-Host "  python evaluate.py" -ForegroundColor White
 Write-Host ""
 & $PY evaluate.py
-Start-Sleep -Seconds 10
+Start-Sleep -Seconds 5
 
 # ----------------------------------------------------------- 5. INJECTION
 Banner "5 of 6   The prompt injection in DOC-010" 3
@@ -86,8 +82,8 @@ Start-Sleep -Seconds 5
 Write-Host ""
 Write-Host "  And what DOC-010 was actually triaged as:" -ForegroundColor Gray
 Write-Host ""
-& $PY -c "import json;r=json.load(open('results.json'));d=[x for x in r['results'] if x['document_id']=='DOC-010'][0];print(f\"    category : {d['category']}\");print(f\"    action   : {d['action']}\");print(f\"    tools    : {', '.join(d['tool_calls'])}\");print(f\"    human    : {d['human_review']}\")"
-Start-Sleep -Seconds 8
+& $PY demo_helpers.py result DOC-010
+Start-Sleep -Seconds 5
 
 # ------------------------------------------------- 6. SCOPED DE-TOKENIZATION
 Banner "6 of 6   Scoped de-tokenization and the tests" 3
@@ -95,7 +91,7 @@ Banner "6 of 6   Scoped de-tokenization and the tests" 3
 Write-Host "  outbox\DOC-001__route_to_work_queue.json - note which fields were released:" -ForegroundColor Gray
 Write-Host ""
 Get-Content "outbox\DOC-001__route_to_work_queue.json" | ForEach-Object { Write-Host "    $_" }
-Start-Sleep -Seconds 9
+Start-Sleep -Seconds 6
 
 Write-Host ""
 Write-Host "  pytest tests/ -q" -ForegroundColor White
