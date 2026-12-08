@@ -1,0 +1,10 @@
+.env
+vault.db
+audit/
+outbox/
+results.json
+results_*.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
