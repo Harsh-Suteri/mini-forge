@@ -159,3 +159,20 @@ def test_clean_letters_pass_legibility():
             name, (REPO_ROOT / "documents" / f"{name}.txt").read_text(encoding="utf-8")
         )
         assert legibility_ratio(doc.safe_text) < ILLEGIBLE_THRESHOLD, name
+
+
+# --- unknown denial types ---------------------------------------------------
+
+def test_uncovered_carc_is_not_actioned():
+    """A reason code no approved SOP covers must not be inferred from prose.
+
+    Found by running the system on an unseen letter: CARC 96 (non-covered
+    charge) has no approved SOP, and the model's reading of the prose was
+    silently supplying a category, so the claim was routed on a procedure
+    nobody had approved for it. SOP-199 rule 1: never guess.
+    """
+    assert INDEX.category_for_carc("96") is None
+    assert INDEX.action_for_carc("96") == (None, None)
+    # ...while a covered code still resolves.
+    assert INDEX.category_for_carc("50") == "medical_necessity"
+    assert INDEX.action_for_carc("50")[0] == "appeal_with_records"

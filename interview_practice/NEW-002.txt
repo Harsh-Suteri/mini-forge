@@ -1,0 +1,14 @@
+Harborview Mutual Insurance
+Claims Department - Remittance & Denial Notice
+
+Notice date: 2026-11-29
+
+Patient: Test Patient November
+Date of birth: 1968-01-09
+Member ID: TEST-MBR-0022
+Claim number: TEST-CLM-2722
+Date of service: 2026-05-11
+Billed amount: $3,975.00
+
+Our records indicate this claim was received on 2026-11-20, more than 180 days after the
+date of service. The filing deadline for this plan had already passed.

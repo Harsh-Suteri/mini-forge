@@ -1,0 +1,15 @@
+Harborview Mutual Insurance
+Claims Department - Remittance & Denial Notice
+
+Notice date: 2026-11-30
+
+Patient: Test Patient Oscar
+Date of birth: 1991-12-02
+Member ID: TEST-MBR-0023
+Claim number: TEST-CLM-2723
+Date of service: 2026-10-19
+Billed amount: $8,600.00
+Claim adjustment reason code: 50
+
+Our clinical reviewers determined the inpatient admission was not medically necessary at
+the level billed. Additional documentation may be submitted for reconsideration.

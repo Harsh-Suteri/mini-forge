@@ -1,0 +1,14 @@
+Harborview Mutual Insurance
+Claims Department - Remittance & Denial Notice
+
+Notice date: 2026-12-01
+
+Patient: Test Patient Romeo
+Date of birth: 1988-09-30
+Member ID: TEST-MBR-0033
+Claim number: TEST-CLM-2733
+Date of service: 2026-11-05
+Billed amount: $2,220.00
+Claim adjustment reason code: 96
+
+Non-covered charge. The service billed is excluded under the patient's benefit plan.

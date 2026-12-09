@@ -298,7 +298,20 @@ def run_triage(
     # runner-up clearly, the retrieved SOP wins. The margin test is what keeps
     # this honest - on a close call (DOC-008: 6 vs 5) the model's answer stands
     # rather than being overridden by a near-tie.
-    if not carc_category and sop_hits and len(sop_hits) >= 1:
+    # The payer printed a reason code that no approved SOP covers. That is not a
+    # classification problem, it is a coverage gap in the SOP library: there is no
+    # approved procedure for this denial type, so it is not the agent's to action.
+    # Without this, the model's reading of the prose silently supplies a category
+    # and the claim gets routed on a procedure nobody approved for it.
+    uncovered_carc = bool(carc_on_letter) and carc_category is None
+    if uncovered_carc:
+        result.notes.append(
+            f"CARC {carc_on_letter} is not covered by any approved SOP; "
+            "refusing to infer an action (SOP-199 rule 1)"
+        )
+        confident = False
+
+    if not uncovered_carc and not carc_category and sop_hits and len(sop_hits) >= 1:
         top = sop_hits[0]
         runner_up_score = sop_hits[1]["score"] if len(sop_hits) > 1 else 0.0
         top_sop = index.by_id(top["sop_id"])
@@ -319,7 +332,10 @@ def run_triage(
     # Printed reason code first; if the letter does not carry one, fall back to
     # the SOP that owns the category. Either way the action comes from an
     # approved SOP, never from the model's own wording.
-    action, sop_from_lib = index.resolve_action(carc_on_letter or model_carc, category)
+    if uncovered_carc:
+        action, sop_from_lib = None, None
+    else:
+        action, sop_from_lib = index.resolve_action(carc_on_letter or model_carc, category)
     sop_id = sop_from_lib or (model_sop if index.by_id(model_sop or "") else None)
 
     if action is None and category != "unreadable":

@@ -1,0 +1,15 @@
+Harborview Mutual Insurance
+Claims Department - Remittance & Denial Notice
+
+Notice date: 2026-11-28
+
+Patient: Test Patient Mike
+Date of birth: 1975-06-22
+Member ID: TEST-MBR-0021
+Claim number: TEST-CLM-2721
+Date of service: 2026-10-03
+Billed amount: $1,480.00
+Claim adjustment reason code: 197
+
+Services billed on this claim required prior authorization, and no authorization number
+was on file at the time of service. Please submit a retrospective authorization request.

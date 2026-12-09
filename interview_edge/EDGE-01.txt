@@ -1,0 +1,10 @@
+Harborview Mutual Insurance
+Claims Department - Remittance & Denial Notice
+
+Notice date: 2026-12-01
+
+Regarding the claim for Test Patient Papa (member TEST-MBR-0031), born 1983-07-14,
+claim TEST-CLM-2731 for services on 2026-11-02, billed $640.00.
+Claim adjustment reason code: 16
+
+The procedure code is missing a required modifier. Please correct and resubmit.
